@@ -289,8 +289,9 @@ const hud = document.getElementById('hud'), scrub = document.getElementById('scr
 function resize(){ const w=canvas.clientWidth, h=canvas.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
 window.addEventListener('resize', resize); resize();
 function frame(ts){
-  const dt = Math.min((ts-last_ts)/1000, 0.1); last_ts = ts;
+  const dt = Math.max(0, Math.min((ts-last_ts)/1000, 0.1)); last_ts = ts;
   if (playing){ t += dt*rate/DURATION; if (t>=1){ t=1; playing=false; document.getElementById('play').textContent='Play'; } scrub.value = Math.round(t*1000); }
+  t = Math.min(Math.max(t,0),1);
   const p = curve.getPointAt(Math.min(t,0.9999));
   drone.position.copy(p);
   if (!free){
