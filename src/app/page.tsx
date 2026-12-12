@@ -3,6 +3,7 @@ import { SENDEROS_SCENES } from '@/config/scenes.manifest';
 import { MasterPlanComparison } from '@/components/MasterPlanComparison';
 import { MasterPlanMap } from '@/components/MasterPlanMap';
 import { ScenePlayer } from '@/components/ScenePlayer';
+import { SiteFlyover } from '@/components/SiteFlyover';
 
 const NOT_AN_OFFER =
   'Not an offer to sell, or a solicitation of an offer to buy, any security. Offers are made only by the private placement memorandum, to verified U.S. accredited investors under Rule 506(c).';
@@ -15,6 +16,7 @@ export default function Home() {
         <span className="font-display text-xl tracking-[0.2em] text-[#F6F3EC]">1 SENDEROS CANYON</span>
         <div className="flex gap-6 text-[11px] uppercase tracking-[0.25em]">
           <a href="#land" className="hover:text-[#C9A36A]">The Land</a>
+          <a href="#flyover" className="hover:text-[#C9A36A]">Flyover</a>
           <a href="#enclave" className="hover:text-[#C9A36A]">The Enclave</a>
           <a href="#round" className="hover:text-[#C9A36A]">Founding Round</a>
           <Link href="/data-room" className="text-[#C9A36A]">Data Room</Link>
@@ -59,6 +61,8 @@ export default function Home() {
           </div>
         ))}
       </section>
+
+      <div id="flyover"><SiteFlyover /></div>
 
       <div id="enclave"><MasterPlanMap /></div>
 
